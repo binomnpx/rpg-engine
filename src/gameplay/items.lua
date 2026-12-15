@@ -8,6 +8,12 @@ apple = {
 		
 		menus:add({eat, toss})
 		
+	end,
+	
+	effect = function()
+		
+		player.hp += 2
+		
 	end
 	
 }
@@ -21,6 +27,12 @@ orange = {
 		
 		menus:add({eat, toss})
 		
+	end,
+	
+	effect = function()
+		
+		player.mp += 2
+		
 	end
 	
 }
@@ -33,6 +45,12 @@ banana = {
 	invoke = function()
 		
 		menus:add({eat, toss})
+		
+	end,
+	
+	effect = function()
+		
+		player.sp += 2
 		
 	end
 	

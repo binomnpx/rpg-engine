@@ -56,7 +56,7 @@ function containers:init()
 					#self.inventory == 0
 				then
 					
-					self.interactions = {}
+					self.interactions = nil
 					
 				end
 				

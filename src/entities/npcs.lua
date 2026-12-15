@@ -1,5 +1,4 @@
--- Non-player character definitions and behavior.
-
+-- npcs
 
 npcs = {}
 
@@ -19,13 +18,15 @@ function npcs:init()
 			x = x,
 			y = y,
 			
-			s = 32+flr(rnd(4)),
+			s = 32+flr(rnd(3)),
 			
-			inventory = {apple},
+			inventory = {apple, orange, banana},
 			
 			hp = 4,
 			
 			interactions = {talk, leave},
+			
+			actions = {pass},
 			
 			on_interact = function(self, event)
 				

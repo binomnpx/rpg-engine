@@ -1,4 +1,4 @@
--- General math helper functions.
+-- shuffle
 
 function shuffle(n)
 	
@@ -21,3 +21,4 @@ function shuffle(n)
 	return indices
 	
 end
+

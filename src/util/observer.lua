@@ -1,5 +1,3 @@
--- Observer pattern for decoupling
-
 -- "observer" pattern functions
 
 -- subjects may use notify()
@@ -65,3 +63,16 @@ function subscribe_all(subjects, observer)
 	end
 	
 end
+
+
+
+function unsubscribe_all(subjects, observer)
+	
+	for s in all(subjects) do
+		
+		unsubscribe(s, observer)
+		
+	end
+	
+end
+

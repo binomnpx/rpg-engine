@@ -24,13 +24,7 @@ end
 
 function locations:init()
 	
-	for _ = 1,2 do
-		
-		locations:create(8, 8)
-		
-	end
-	
-	locations.current = locations[1]
+	locations.current = locations:create(128, 63)
 	
 end
 

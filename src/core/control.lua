@@ -1,4 +1,4 @@
--- Control-mode and state routing. Determines which system handles input, update, and draw.
+-- state specific controls
 
 -- player
 
@@ -8,26 +8,8 @@ function ctrl:init()
 	
 	ctrl.state = "player"
 	
-	function move(actor, dx, dy)
-		
-		actor.x += dx
-		actor.y += dy
-		
-		notify(actor, "moved", {dx = dx, dy = dy})
-		
-	end
-	
-	function inrange(x0, y0, x1, y1, range)
-		
-		if (x0 - x1)^2 + (y0 - y1)^2 <= range^2 + range then
-			 
-			 return(true)
-			 
-		end
-		
-	end
-	
 end
+
 
 function ctrl:update()
 	
@@ -38,96 +20,28 @@ function ctrl:update()
 		if btnp(0) then
 			-- left
 			
-			if not player.flip_x and player.s == player_sprite_frontleft then
-				
-				move(player, -1, 0)
-				
-			else
-				
-				player.s = player_sprite_frontleft
-				player.flip_x = false
-				player.xos = -1
-				player.yos = 0
-				
-				if player.running then
-					
-					move(player, -1, 0)
-					
-				end
-				
-			end
+			player:move(-1, 0, player_sprite_frontleft, false)
 			
 		end
 		
 		if btnp(1) then
 			-- right
 			
-			if player.flip_x and player.s == player_sprite_frontleft then
-				
-				move(player, 1, 0)
-				
-			else
-				
-				player.s = player_sprite_frontleft
-				player.flip_x = true
-				player.xos = 1
-				player.yos = 0
-				
-				if player.running then
-					
-					move(player, 1, 0)
-					
-				end
-				
-			end
+			player:move(1, 0, player_sprite_frontleft, true)
 			
 		end
 		
 		if btnp(2) then
 			-- up
 			
-			if player.s == player_sprite_back then
-				
-				move(player, 0, -1)
-				
-			else
-				
-				player.s = player_sprite_back
-				player.facefront = false
-				player.xos = 0
-				player.yos = -1
-				
-				if player.running then
-					
-					move(player, 0, -1)
-					
-				end
-				
-			end
+			player:move(0, -1, player_sprite_back)
 			
 		end
 		
 		if btnp(3) then
 			-- down
 			
-			if player.s == player_sprite_front then
-				
-				move(player, 0, 1)
-				
-			else
-				
-				player.s = player_sprite_front
-				player.facefront = true
-				player.xos = 0
-				player.yos = 1
-				
-				if player.running then
-					
-					move(player, 0, 1)
-					
-				end
-				
-			end
+			player:move(0, 1, player_sprite_front)
 			
 		end
 		
@@ -153,11 +67,11 @@ function ctrl:update()
 				
 			end
 			
-			local items = {}
+			local actions = {}
 			
-			if obj and #obj.interactions > 0 then
+			if obj then
 				
-				add(items, {name = "interact", invoke = function() menus:quit(); menus:add(obj.interactions) end})
+				add(actions, {name = "interact", invoke = function() menus:quit(); menus:add(obj.interactions) end})
 				
 				player.subject = obj
 				
@@ -165,11 +79,11 @@ function ctrl:update()
 			
 			for a in all(player.actions) do
 				
-				add(items, a)
+				add(actions, a)
 				
 			end
 			
-			menus:add(items)
+			menus:add(actions)
 			
 		end
 		
@@ -295,14 +209,36 @@ function ctrl:update()
 	
 	elseif ctrl.state == "targeting" then
 		
+		--[[ target.timer = (target.timer + 1) % 1 ]]
+		
+		--[[ if target.timer == 0 then ]]
+			
+			target.step = (target.step + 1) % ((player.range*2 + 1)*8)
+			
+		--[[ end ]]
+		
+		local x0 = player.target.x
+		local y0 = player.target.y
+		
 		if (btnp(0)) player.target.x -= 1
 		if (btnp(1)) player.target.x += 1
 		if (btnp(2)) player.target.y -= 1
 		if (btnp(3)) player.target.y += 1
 		
+		if not inrange(player.target.x, player.target.y, player.x, player.y, player.target.action.range) then
+			
+			player.target.x = x0
+			player.target.y = y0
+			
+		end
+		
 		if (btnp(4)) ctrl.state = "player"
 		
-		if (btnp(5) and player.targeting) player.targeting.targeting() player.targeting = nil
+		if (btnp(5) and player.target) player.target.action.targeting() player.targeting = nil
+		
+	elseif ctrl.state == "combat" then
+		
+		combat:update()
 		
 	end
 	

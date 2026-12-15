@@ -1,4 +1,4 @@
--- Player simulation and behavior. Does not read raw input directly.
+-- player
 
 player = {}
 
@@ -7,7 +7,6 @@ function player:init()
 	player.x = 8
 	player.y = 8
 	player.s = player_sprite_frontleft
-	--[[ player.facefront = true ]]
 	
 	-- direction player is facing
 	player.xos = -1
@@ -15,21 +14,87 @@ function player:init()
 	
 	player.flip_x = false
 	
-	player.inventory = {trident}
+	player.collision = true
 	
-	player.hand = nil
+	player.inventory = {trident, sword, plate}
 	
-	player.actions = {scan, walk, target, teleport}
+	-- player.hand = nil
+	player.hand_xos = -1
 	
-	player.subject = nil
+	player.actions = {
+		{name = "attack", invoke = function() menus:add(player.attacks) end},
+		{name = "cast", invoke = function() menus:add(player.magic) end},
+		{name = "strategies", invoke = function() menus:add(player.strategies) end},
+		{name = "combat", invoke = function() menus:add({start, pass, endd}) end}
+	}
+	
+	player.attacks = {}
+	
+	player.magic = {fireball}
+	
+	player.range = 4
+	
+	player.strategies = {scan, walk, teleport, scare}
+	
+	--[[ player.subject = nil ]]
 	
 	player.running = true
 	
 	player.hp = 5
+	player.maxhp = 5
+	
+	player.mp = 5
+	player.maxmp = 5
+	
+	player.sp = 5
+	player.maxsp = 5
+	
+	player.lp = 0
+	player.maxlp = 0
+	
+	player.dp = 0
+	player.maxdp = 0
+	
+	player.xp = 0
+	player.lvl = 0
 	
 	add(locations.current.entities, player)
 	
 end
+
+
+function player:move(dx, dy, s, flip_x)
+		
+		if player.running or player.xos == dx and player.yos == dy then
+			
+			move(player, dx, dy)
+			
+		end
+		
+		player.xos = dx
+		player.yos = dy
+		
+		player.s = s
+		
+		if flip_x != nil then
+			player.flip_x = flip_x
+		end
+		
+		if s == player_sprite_frontleft then
+			
+			player.hand_xos = player.flip_x and player_hand_pxl_l or player_hand_pxl_r
+			
+		elseif player.s == player_sprite_back then
+			
+			player.hand_xos = player.flip_x and player_hand_pxl_back_flipped or player_hand_pxl_back
+			
+		else
+			
+			player.hand_xos = player.flip_x and player_hand_pxl_front_flipped or player_hand_pxl_front
+			
+		end
+		
+	end
 
 
 function player:draw()
@@ -83,9 +148,15 @@ function player:draw()
 	
 	-- draw hand
 	
-	if player.hand and player.hand.draw then
+	if player.hand then
 		
-		player.hand.draw(px, py)
+		spr(player.hand.s, px+player.hand_xos, py)
+		
+	end
+	
+	if player.body and player.body.draw then
+		
+		player.body.draw(px, py)
 		
 	end
 	

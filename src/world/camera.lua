@@ -12,15 +12,15 @@ function cam:init()
 	cam.player_shift = false -- shift player during screen transitions
 	cam.ctrl = "player" -- remember previous ctrl for when camera is done
 	
-	subscribe(collision, cam)
+	subscribe(player, cam)
 	
 end
 
 function cam:on_notify(subject, event, data)
 	
-	if subject == collision then
+	if subject == player then
 		
-		if event == "player moved" then
+		if event == "moved" then
 			
 			local x0 = player.x - data.dx
 			local y0 = player.y - data.dy

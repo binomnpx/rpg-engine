@@ -10,6 +10,16 @@ function death(obj)
 			
 		end
 		
+		if obj.xp then
+			
+			player.xp += obj.xp
+			
+			notify(player, "gainxp")
+			
+		end
+		
+		notify(obj, "died")
+		
 		del(locations.current.entities, obj)
 		
 	end

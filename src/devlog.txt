@@ -251,3 +251,15 @@ why do i feel like i havent been adding stuf to this log??
 - i altered how burlaps work so that they can hold more than just a single item
 - i didnt have to change much code so nothing broke... sort of
 - "take" doesn't seem to take an entire inventory... or maybe it does... need to check on this
+
+
+1:00 AM 11/21/2026
+- "take" works fine (now). it just needed to check if the burlap was empty before deleting it
+- "toss" will place items in an existing burlap if one exists beneath the player
+
+- reworked player action menu to be more organized with a hierarchical structure
+- always has the same top level menu items (attack, cast, strategies). clicking these opens a sub menu that lists player.attacks, player.magic, player.strategies
+
+
+1:32 AM 11/21/2026
+- added "fireball" - a ranged attack of sorts

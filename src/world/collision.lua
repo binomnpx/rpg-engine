@@ -1,46 +1,32 @@
--- Movement and interaction blocking rules for the world.
+-- handles collision
 
 collision = {}
 
-function collision:init()
-	
-	subscribe(player, collision)
-	
-end
 
-function collision:on_notify(subject, event, data)
+function collision:check(actor, dx, dy)
 	
-	if subject == player then
+	local x = actor.x + dx
+	local y = actor.y + dy
+	
+	for e in all(locations.current.entities) do
 		
-		if event == "moved" then
+		if e.collision and e != actor and e.x == x and e.y == y then
 			
-			for e in all(locations.current.entities) do
-				
-				if e.collision and e.x == player.x and e.y == player.y then
-					
-					player.x -= data.dx
-					player.y -= data.dy
-					
-					return
-					
-				end
-				
-			end
-			
-			if player.x < 0 or player.x > 127 or player.y < 0 or player.y > 63 then
-				
-				player.x = mid(0, player.x, 127)
-				player.y = mid(0, player.y, 63)
-				
-			else
-				
-				notify(collision, "player moved", data)
-				
-			end
+			return false
 			
 		end
 		
 	end
 	
+	if bound4(x, y, 0, 0, 127, 63) then
+		
+		return true
+		
+	end
+	
+	--[[ return false ]]
+	
 end
+
+
 

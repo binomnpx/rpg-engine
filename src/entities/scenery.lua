@@ -8,7 +8,7 @@ function scenery:init()
 	
 	local indices = shuffle(128*64)
 	
-	for i = 1,400 do
+	for i = 1,200 do
 		
 		local s = 48+flr(rnd(8))
 		
@@ -26,17 +26,7 @@ function scenery:init()
 				
 				s = s,
 				
-				♥ = 1,
-				
-				upd = function(self)
-					
-					if self.♥ <= 0 then
-						
-						mset(self.x, self.y, 3)
-						
-					end
-					
-				end
+				hpp = 1
 				
 			})
 			

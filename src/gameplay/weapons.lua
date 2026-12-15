@@ -1,4 +1,4 @@
--- Equippable weapons, including in-hand behavior.
+-- armor
 
 trident = {
 	
@@ -6,6 +6,8 @@ trident = {
 	
 	power = 2,
 	range = 2,
+	
+	s = 19,
 	
 	invoke = function(self)
 		
@@ -15,31 +17,7 @@ trident = {
 			
 		else
 			
-			menus:add({equip})
-			
-		end
-		
-	end,
-	
-	draw = function(px, py)
-		
-		if player.s == player_sprite_frontleft then
-			
-			local xos = player.flip_x and player_hand_pxl_l or player_hand_pxl_r
-			
-			spr(19, px+xos, py)
-			
-		elseif player.s == player_sprite_back then
-			
-			local xos = player.flip_x and player_hand_pxl_back_flipped or player_hand_pxl_back
-			
-			spr(19, px+xos, py)
-			
-		else
-			
-			local xos = player.flip_x and player_hand_pxl_front_flipped or player_hand_pxl_front
-			
-			spr(19, px+xos, py)
+			menus:add({equip, toss})
 			
 		end
 		
@@ -55,7 +33,8 @@ sword = {
 	power = 2,
 	range = 1,
 	
-	invoke = trident.invoke,
-	draw = trident.draw
+	s = 20,
+	
+	invoke = trident.invoke
 	
 }

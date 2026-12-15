@@ -1,4 +1,4 @@
--- Engine-wide configuration and constants. Centralizes tunable values.
+-- constants
 
 player_sprite_frontleft = 36--16
 player_sprite_back = 37--17

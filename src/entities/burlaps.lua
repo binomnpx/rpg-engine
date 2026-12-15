@@ -16,7 +16,7 @@ function burlaps:add(_x, _y, items)
 		
 		on_interact = function(self, event)
 			
-			if event == "item taken" then
+			if event == "item taken" and #self.inventory == 0 then
 				
 				del(locations.current.entities, self)
 				
